@@ -1,0 +1,16 @@
+$(document).ready(function() {
+    $("nav ul li a").on("click", function() {
+        $("nav ul li a").removeClass("active");
+        $(this).addClass("active");
+    });
+
+    $("a").on("click", function(e) {
+        if (this.hash !== "") {
+            e.preventDefault();
+            const hash = this.hash;
+            $('html, body').animate({
+                scrollTop: $(hash).offset().top
+            }, 800);
+        }
+    });
+});
